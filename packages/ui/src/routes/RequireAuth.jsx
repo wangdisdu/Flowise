@@ -4,6 +4,8 @@ import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { Navigate } from 'react-router'
 import { useLocation } from 'react-router-dom'
+// EASYAI-PATCH: skip the in-app login gate when running embedded inside easy-ai
+import { isEmbedMode } from '@/easyai/embed'
 
 /**
  * Checks if a feature flag is enabled
@@ -39,6 +41,13 @@ export const RequireAuth = ({ permission, display, children }) => {
     // Step 0: Wait for config to load
     if (loading) {
         return null
+    }
+
+    // EASYAI-PATCH: when embedded, the easy-ai backend trusted-header bridge is
+    // the source of truth for auth. The Flowise UI doesn't have its own user
+    // session, so skip the login redirect and render the canvas directly.
+    if (isEmbedMode()) {
+        return children
     }
 
     // Step 1: Authentication Check

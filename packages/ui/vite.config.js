@@ -20,7 +20,11 @@ export default defineConfig(async ({ mode }) => {
     }
 
     dotenv.config()
+    // EASYAI-PATCH: hardcoded `/flowise/` base. Flowise is only ever served
+    // embedded inside easy-ai under this prefix, so all asset URLs and the
+    // React Router basename agree without needing a build-time env var.
     return {
+        base: '/flowise/',
         plugins: [react()],
         resolve: {
             alias: {

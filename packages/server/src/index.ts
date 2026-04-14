@@ -13,6 +13,8 @@ import { getDataSource } from './DataSource'
 import { Organization } from './enterprise/database/entities/organization.entity'
 import { Workspace } from './enterprise/database/entities/workspace.entity'
 import { LoggedInUser } from './enterprise/Interface.Enterprise'
+// EASYAI-PATCH: trusted-header bridge for embedding inside easy-ai
+import { easyaiTrustedHeaderAuth } from './enterprise/middleware/easyai/trustedHeaderAuth'
 import { initializeJwtCookieMiddleware, verifyToken, verifyTokenForBullMQDashboard } from './enterprise/middleware/passport'
 import { initAuthSecrets } from './enterprise/utils/authSecrets'
 import { IdentityManager } from './IdentityManager'
@@ -214,7 +216,13 @@ export class App {
 
         await initializeJwtCookieMiddleware(this.app, this.identityManager)
 
+        // EASYAI-PATCH: install trusted-header bridge before the default auth gate.
+        // No-op unless EASYAI_TRUSTED_HEADER=true.
+        this.app.use(easyaiTrustedHeaderAuth(() => this.AppDataSource))
+
         this.app.use(async (req, res, next) => {
+            // EASYAI-PATCH: short-circuit when the trusted-header bridge already authenticated the request
+            if ((req as any)._easyaiTrusted) return next()
             // Step 1: Check if the req path contains /api/v1 regardless of case
             if (URL_CASE_INSENSITIVE_REGEX.test(req.path)) {
                 // Step 2: Check if the req path is casesensitive

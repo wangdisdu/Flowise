@@ -30,6 +30,8 @@ import useApi from '@/hooks/useApi'
 // utils
 import { generateExportFlowData } from '@/utils/genericHelper'
 import { uiBaseURL } from '@/store/constant'
+// EASYAI-PATCH: hide chrome (back button, edit-name) when embedded inside easy-ai
+import { isEmbedMode } from '@/easyai/embed'
 import { closeSnackbar as closeSnackbarAction, enqueueSnackbar as enqueueSnackbarAction, SET_CHATFLOW } from '@/store/actions'
 
 // ==============================|| CANVAS HEADER ||============================== //
@@ -252,34 +254,37 @@ const CanvasHeader = ({ chatflow, isAgentCanvas, isAgentflowV2, handleSaveFlow, 
         <>
             <Stack flexDirection='row' justifyContent='space-between' sx={{ width: '100%' }}>
                 <Stack flexDirection='row' sx={{ width: '100%', maxWidth: '50%' }}>
-                    <Box>
-                        <ButtonBase title='Back' sx={{ borderRadius: '50%' }}>
-                            <Avatar
-                                variant='rounded'
-                                sx={{
-                                    ...theme.typography.commonAvatar,
-                                    ...theme.typography.mediumAvatar,
-                                    transition: 'all .2s ease-in-out',
-                                    background: theme.palette.secondary.light,
-                                    color: theme.palette.secondary.dark,
-                                    '&:hover': {
-                                        background: theme.palette.secondary.dark,
-                                        color: theme.palette.secondary.light
-                                    }
-                                }}
-                                color='inherit'
-                                onClick={() => {
-                                    if (window.history.state && window.history.state.idx > 0) {
-                                        navigate(-1)
-                                    } else {
-                                        navigate('/', { replace: true })
-                                    }
-                                }}
-                            >
-                                <IconChevronLeft stroke={1.5} size='1.3rem' />
-                            </Avatar>
-                        </ButtonBase>
-                    </Box>
+                    {/* EASYAI-PATCH: hide back button when embedded (popup has its own close) */}
+                    {!isEmbedMode() && (
+                        <Box>
+                            <ButtonBase title='Back' sx={{ borderRadius: '50%' }}>
+                                <Avatar
+                                    variant='rounded'
+                                    sx={{
+                                        ...theme.typography.commonAvatar,
+                                        ...theme.typography.mediumAvatar,
+                                        transition: 'all .2s ease-in-out',
+                                        background: theme.palette.secondary.light,
+                                        color: theme.palette.secondary.dark,
+                                        '&:hover': {
+                                            background: theme.palette.secondary.dark,
+                                            color: theme.palette.secondary.light
+                                        }
+                                    }}
+                                    color='inherit'
+                                    onClick={() => {
+                                        if (window.history.state && window.history.state.idx > 0) {
+                                            navigate(-1)
+                                        } else {
+                                            navigate('/', { replace: true })
+                                        }
+                                    }}
+                                >
+                                    <IconChevronLeft stroke={1.5} size='1.3rem' />
+                                </Avatar>
+                            </ButtonBase>
+                        </Box>
+                    )}
                     <Box sx={{ width: '100%' }}>
                         {!isEditingFlowName ? (
                             <Stack flexDirection='row'>
@@ -295,7 +300,8 @@ const CanvasHeader = ({ chatflow, isAgentCanvas, isAgentflowV2, handleSaveFlow, 
                                 >
                                     {canvas.isDirty && <strong style={{ color: theme.palette.orange.main }}>*</strong>} {flowName}
                                 </Typography>
-                                {chatflow?.id && (
+                                {/* EASYAI-PATCH: hide edit-name when embedded; name is owned by easy-ai */}
+                                {chatflow?.id && !isEmbedMode() && (
                                     <Available permission={savePermission}>
                                         <ButtonBase title='Edit Name' sx={{ borderRadius: '50%' }}>
                                             <Avatar
