@@ -15,6 +15,7 @@ import { Workspace } from './enterprise/database/entities/workspace.entity'
 import { LoggedInUser } from './enterprise/Interface.Enterprise'
 // EASYAI-PATCH: trusted-header bridge for embedding inside easy-ai
 import { easyaiTrustedHeaderAuth } from './enterprise/middleware/easyai/trustedHeaderAuth'
+import { easyaiBootstrapDefaults } from './enterprise/utils/easyaiBootstrap'
 import { initializeJwtCookieMiddleware, verifyToken, verifyTokenForBullMQDashboard } from './enterprise/middleware/passport'
 import { initAuthSecrets } from './enterprise/utils/authSecrets'
 import { IdentityManager } from './IdentityManager'
@@ -127,6 +128,10 @@ export class App {
             // Initialize telemetry
             this.telemetry = new Telemetry()
             logger.info('📈 [server]: Telemetry initialized successfully')
+
+            // EASYAI-PATCH: auto-create default Organization+Workspace+admin when
+            // embedded in easy-ai, so no manual UI registration is needed.
+            await easyaiBootstrapDefaults(this.AppDataSource)
 
             // Initialize SSE Streamer
             this.sseStreamer = new SSEStreamer()
