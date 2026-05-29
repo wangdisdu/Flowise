@@ -331,7 +331,11 @@ const _generateSelectedTools = async (config: Record<string, any>, question: str
 
         // Try to extract JSON from the response
         const responseContent = extractResponseContent(response)
-        const jsonMatch = responseContent.match(/```json\n([\s\S]*?)\n```/) || responseContent.match(/{[\s\S]*?}/)
+        // EASYAI-PATCH: 让 JSON 抽取兼容弱模型输出
+        //   ① 第一条 regex 允许闭合 ``` 缺失(部分模型只开头 ```json 不闭合就 EOF)
+        //   ② 第二条 fallback regex 改为贪婪(原版非贪婪,遇嵌套 {...} 会截断到第一个内层 }
+        //     例:Qwen-plus 直接输出 bare JSON 时,旧正则会截断导致 "Expected ',' or '}'")
+        const jsonMatch = responseContent.match(/```json\n([\s\S]*?)(?:\n```|$)/) || responseContent.match(/{[\s\S]*}/)
 
         if (jsonMatch) {
             const jsonStr = jsonMatch[1] || jsonMatch[0]
@@ -387,7 +391,11 @@ const generateNodesEdges = async (config: Record<string, any>, question: string,
 
         // Try to extract JSON from the response
         const responseContent = extractResponseContent(response)
-        const jsonMatch = responseContent.match(/```json\n([\s\S]*?)\n```/) || responseContent.match(/{[\s\S]*?}/)
+        // EASYAI-PATCH: 让 JSON 抽取兼容弱模型输出
+        //   ① 第一条 regex 允许闭合 ``` 缺失(部分模型只开头 ```json 不闭合就 EOF)
+        //   ② 第二条 fallback regex 改为贪婪(原版非贪婪,遇嵌套 {...} 会截断到第一个内层 }
+        //     例:Qwen-plus 直接输出 bare JSON 时,旧正则会截断导致 "Expected ',' or '}'")
+        const jsonMatch = responseContent.match(/```json\n([\s\S]*?)(?:\n```|$)/) || responseContent.match(/{[\s\S]*}/)
 
         if (jsonMatch) {
             const jsonStr = jsonMatch[1] || jsonMatch[0]
@@ -419,7 +427,10 @@ const generateNodesData = (result: Record<string, any>, config: Record<string, a
 
         for (let i = 0; i < nodes.length; i += 1) {
             const node = nodes[i]
-            let nodeName = node.data.name
+            // EASYAI-PATCH: 用可选链。弱模型(如 qwen-plus)输出的 node 经常没有
+            // data 字段(只有 id/type/position/size),原版直接 .name 会抛
+            // TypeError: Cannot read properties of undefined,无法走到下面 id 兜底。
+            let nodeName = node.data?.name
 
             // If nodeName is not found in data.name, try extracting from node.id
             if (!nodeName || !config.componentNodes[nodeName]) {

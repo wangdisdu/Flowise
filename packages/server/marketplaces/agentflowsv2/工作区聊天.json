@@ -1,6 +1,6 @@
 {
-    "description": "An agent that can post AI responses to Workplace channels like Slack and Teams",
-    "usecases": ["Agent"],
+    "description": "可以将 AI 回复发送到 Slack、Teams 等工作区频道的智能体",
+    "usecases": ["智能体"],
     "nodes": [
         {
             "id": "startAgentflow_0",
@@ -203,7 +203,7 @@
             },
             "data": {
                 "id": "llmAgentflow_0",
-                "label": "General Agent",
+                "label": "通用智能体",
                 "version": 1,
                 "name": "llmAgentflow",
                 "type": "LLM",
@@ -525,7 +525,7 @@
             },
             "data": {
                 "id": "toolAgentflow_0",
-                "label": "Post to Slack",
+                "label": "发送到 Slack",
                 "version": 1.1,
                 "name": "toolAgentflow",
                 "type": "Tool",
@@ -644,7 +644,7 @@
             },
             "data": {
                 "id": "directReplyAgentflow_0",
-                "label": "Direct Reply To Chat",
+                "label": "直接回复对话",
                 "version": 1,
                 "name": "directReplyAgentflow",
                 "type": "DirectReply",
@@ -690,7 +690,7 @@
             },
             "data": {
                 "id": "toolAgentflow_1",
-                "label": "Post to Teams",
+                "label": "发送到 Teams",
                 "version": 1.1,
                 "name": "toolAgentflow",
                 "type": "Tool",

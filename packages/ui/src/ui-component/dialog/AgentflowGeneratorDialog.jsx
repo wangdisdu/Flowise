@@ -21,16 +21,16 @@ import useApi from '@/hooks/useApi'
 
 const defaultInstructions = [
     {
-        text: 'An agent that can autonomously search the web and generate report'
+        text: '一个可以自主搜索网络并生成报告的智能体'
     },
     {
-        text: 'Summarize a document'
+        text: '一个可以对文档进行总结的智能体'
     },
     {
-        text: 'Generate response to user queries and send it to Slack'
+        text: '一个可以响应用户查询并发送到 Slack 的智能体'
     },
     {
-        text: 'A team of agents that can handle all customer queries'
+        text: '一个可以处理所有客户查询的智能体团队'
     }
 ]
 
@@ -109,7 +109,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                     // Check for credential in both possible locations
                     const credential = selectedChatModel.credential || selectedChatModel.inputs?.[FLOWISE_CREDENTIAL_ID]
                     if (!credential) {
-                        missingFields.push(inputParam.label || 'Credential')
+                        missingFields.push(inputParam.label || '凭据')
                     }
                 } else if (isMissingRequiredValue(selectedChatModel.inputs?.[inputParam.name])) {
                     missingFields.push(inputParam.label || inputParam.name)
@@ -122,7 +122,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
 
     const displayWarning = (message) => {
         enqueueSnackbar({
-            message: message || 'Please fill in all mandatory fields.',
+            message: message || '请填写所有必填字段',
             options: {
                 key: new Date().getTime() + Math.random(),
                 variant: 'warning',
@@ -187,10 +187,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
         // Validate all mandatory fields before proceeding
         const { isValid, missingFields } = checkMandatoryFields()
         if (!isValid) {
-            const message =
-                missingFields.length > 0
-                    ? `Please fill in the following required fields: ${missingFields.join(', ')}`
-                    : 'Please fill in all mandatory fields for the selected model.'
+            const message = missingFields.length > 0 ? `请填写以下必填字段：${missingFields.join('、')}` : '请填写所选模型的所有必填字段'
             displayWarning(message)
             return
         }
@@ -209,7 +206,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                 onConfirm()
             } else {
                 enqueueSnackbar({
-                    message: response.error || 'Failed to generate agentflow',
+                    message: response.error || '生成工作流失败',
                     options: {
                         key: new Date().getTime() + Math.random(),
                         variant: 'error',
@@ -224,7 +221,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
             }
         } catch (error) {
             enqueueSnackbar({
-                message: error.response?.data?.message || 'Failed to generate agentflow',
+                message: error.response?.data?.message || '生成工作流失败',
                 options: {
                     key: new Date().getTime() + Math.random(),
                     variant: 'error',
@@ -270,9 +267,9 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                 <DialogContent>
                     {loading ? (
                         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexDirection: 'column' }}>
-                            <img src={generatorGIF} alt='Generating Agentflow' style={{ maxWidth: '100%', height: 'auto' }} />
+                            <img src={generatorGIF} alt='生成工作流中' style={{ maxWidth: '100%', height: 'auto' }} />
                             <Typography variant='h5' sx={{ mt: 2 }}>
-                                Generating your Agentflow...
+                                正在为您生成工作流...
                             </Typography>
                             <Box sx={{ width: '100%', mt: 2 }}>
                                 <LinearProgress
@@ -343,7 +340,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                                     rows={12}
                                     disabled={loading}
                                     value={customAssistantInstruction}
-                                    placeholder={'Describe your agent here'}
+                                    placeholder={'在此描述您想要的智能体'}
                                     onChange={(event) => setCustomAssistantInstruction(event.target.value)}
                                 />
                             )}
@@ -360,7 +357,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                             <Box sx={{ mt: 2 }}>
                                 <div style={{ display: 'flex', flexDirection: 'row' }}>
                                     <Typography>
-                                        Select model to generate agentflow<span style={{ color: 'red' }}>&nbsp;*</span>
+                                        选择用于生成工作流的模型<span style={{ color: 'red' }}>&nbsp;*</span>
                                     </Typography>
                                 </div>
                                 <Dropdown
@@ -380,7 +377,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                                             }
                                         }
                                     }}
-                                    value={selectedChatModel ? selectedChatModel?.name : 'choose an option'}
+                                    value={selectedChatModel ? selectedChatModel?.name : '请选择'}
                                 />
                             </Box>
                             {selectedChatModel && Object.keys(selectedChatModel).length > 0 && (
@@ -432,7 +429,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                                         !checkMandatoryFields().isValid
                                     }
                                 >
-                                    Generate
+                                    生成
                                 </LoadingButton>
                             )}
                             {generatedInstruction && (
@@ -443,7 +440,7 @@ const AgentflowGeneratorDialog = ({ show, dialogProps, onCancel, onConfirm }) =>
                                         setGeneratedInstruction('')
                                     }}
                                 >
-                                    Back
+                                    返回
                                 </Button>
                             )}
                         </>

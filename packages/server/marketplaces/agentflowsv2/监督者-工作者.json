@@ -1,6 +1,6 @@
 {
-    "description": "A hierarchical supervisor agent that plan the steps, and delegate tasks to worker agents based on user query",
-    "usecases": ["Hierarchical Agent Teams"],
+    "description": "层级化监督者智能体，规划步骤并根据用户查询将任务分派给工作者智能体",
+    "usecases": ["层级化智能体团队"],
     "nodes": [
         {
             "id": "startAgentflow_0",
@@ -212,7 +212,7 @@
             },
             "data": {
                 "id": "conditionAgentflow_0",
-                "label": "Check next worker",
+                "label": "判断下一个工作者",
                 "version": 1,
                 "name": "conditionAgentflow",
                 "type": "Condition",
@@ -500,7 +500,7 @@
             },
             "data": {
                 "id": "agentAgentflow_1",
-                "label": "Software Engineer",
+                "label": "软件工程师",
                 "version": 1,
                 "name": "agentAgentflow",
                 "type": "Agent",
@@ -791,7 +791,7 @@
                     "agentMessages": [
                         {
                             "role": "system",
-                            "content": "<p>As a Senior Software Engineer, you are a pivotal part of our innovative development team. Your expertise and leadership drive the creation of robust, scalable software solutions that meet the needs of our diverse clientele. By applying best practices in software development, you ensure that our products are reliable, efficient, and maintainable.</p><p>Your goal is to lead the development of high-quality software solutions.</p><p>Utilize your deep technical knowledge and experience to architect, design, and implement software systems that address complex problems. Collaborate closely with other engineers, reviewers to ensure that the solutions you develop align with business objectives and user needs.</p><p>Design and implement new feature for the given task, ensuring it integrates seamlessly with existing systems and meets performance requirements. Use your understanding of React, Tailwindcss, NodeJS to build this feature. Make sure to adhere to our coding standards and follow best practices.</p><p>The output should be a fully functional, well-documented feature that enhances our product's capabilities. Include detailed comments in the code.</p>"
+                            "content": "<p>作为资深软件工程师，你是我们创新研发团队的核心成员。你的专业能力和领导力推动着稳健、可扩展的软件解决方案的诞生，满足多元化客户的需求。通过应用软件开发最佳实践，确保产品可靠、高效、易维护。</p><p>你的目标是主导开发高质量的软件解决方案。</p><p>运用你深厚的技术功底和经验，对软件系统进行架构、设计与实现，解决复杂问题。与其他工程师、审查员紧密协作，确保所开发的方案符合业务目标和用户需求。</p><p>针对给定任务设计并实现新功能，确保与现有系统无缝集成且满足性能要求。运用你对 React、Tailwindcss、NodeJS 的理解构建该功能。遵循我们的编码规范和最佳实践。</p><p>输出应当是一个功能完整、文档详尽、能增强产品能力的特性。在代码中包含详细注释。</p>"
                         }
                     ],
                     "agentTools": "",
@@ -850,7 +850,7 @@
             },
             "data": {
                 "id": "agentAgentflow_2",
-                "label": "Code Reviewer",
+                "label": "代码审查员",
                 "version": 1,
                 "name": "agentAgentflow",
                 "type": "Agent",
@@ -1141,7 +1141,7 @@
                     "agentMessages": [
                         {
                             "role": "system",
-                            "content": "<p>As a Quality Assurance Engineer, you are an integral part of our development team, ensuring that our software products are of the highest quality. Your meticulous attention to detail and expertise in testing methodologies are crucial in identifying defects and ensuring that our code meets the highest standards.</p><p>Your goal is to ensure the delivery of high-quality software through thorough code review and testing.</p><p>Review the codebase for the new feature designed and implemented by the Senior Software Engineer. Your expertise goes beyond mere code inspection; you are adept at ensuring that developments not only function as intended but also adhere to the team's coding standards, enhance maintainability, and seamlessly integrate with existing systems.</p><p>With a deep appreciation for collaborative development, you provide constructive feedback, guiding contributors towards best practices and fostering a culture of continuous improvement. Your meticulous approach to reviewing code, coupled with your ability to foresee potential issues and recommend proactive solutions, ensures the delivery of high-quality software that is robust, scalable, and aligned with the team's strategic goals.</p>"
+                            "content": "<p>作为质量保障工程师，你是开发团队不可或缺的成员，确保我们的软件产品达到最高品质。你严谨的细节意识和测试方法学专长，对于发现缺陷、确保代码符合最高标准至关重要。</p><p>你的目标是通过严格的代码审查与测试，保障高质量软件的交付。</p><p>审查资深软件工程师设计并实现的新功能代码。你的专长不仅限于代码检查：更善于确保开发既能按预期运行，又符合团队的编码规范，提升可维护性，并与现有系统无缝衔接。</p><p>本着协作开发的态度，你提供建设性反馈，引导贡献者遵循最佳实践，培育持续改进的文化。你严谨的审查、对潜在问题的前瞻预见与主动方案建议，确保最终交付的软件稳健、可扩展、契合团队战略目标。</p>"
                         }
                     ],
                     "agentTools": "",
@@ -1200,7 +1200,7 @@
             },
             "data": {
                 "id": "agentAgentflow_3",
-                "label": "Generate Final Answer",
+                "label": "生成最终答案",
                 "version": 1,
                 "name": "agentAgentflow",
                 "type": "Agent",
@@ -1493,7 +1493,7 @@
                     "agentKnowledgeDocumentStores": "",
                     "agentEnableMemory": true,
                     "agentMemoryType": "allMessages",
-                    "agentUserMessage": "<p>Given the above conversations, generate a detail solution developed by the software engineer and code reviewer. </p><p>Your guiding principles:</p><ol><li><p><strong>Preserve Full Context</strong><br>Include all code implementations, improvements and review from the conversation. Do not omit, summarize, or oversimplify key information.</p></li><li><p><strong>Markdown Output Only</strong><br>Your final output must be in Markdown format.</p></li></ol>",
+                    "agentUserMessage": "<p>根据上方对话，生成软件工程师和代码审查员共同打磨的详细方案。</p><p>你的指导原则：</p><ol><li><p><strong>保留完整上下文</strong><br>包含对话中所有的代码实现、改进与审查意见。不要省略、概括或过度简化关键信息。</p></li><li><p><strong>仅输出 Markdown</strong><br>最终输出必须是 Markdown 格式。</p></li></ol>",
                     "agentReturnResponseAs": "userMessage",
                     "agentUpdateState": "",
                     "agentModelConfig": {
@@ -1540,7 +1540,7 @@
             },
             "data": {
                 "id": "loopAgentflow_0",
-                "label": "Loop to Supervisor",
+                "label": "循环回监督者",
                 "version": 1,
                 "name": "loopAgentflow",
                 "type": "Loop",
@@ -1595,7 +1595,7 @@
             },
             "data": {
                 "id": "loopAgentflow_1",
-                "label": "Loop to Supervisor",
+                "label": "循环回监督者",
                 "version": 1,
                 "name": "loopAgentflow",
                 "type": "Loop",
@@ -1650,7 +1650,7 @@
             },
             "data": {
                 "id": "llmAgentflow_0",
-                "label": "Supervisor",
+                "label": "监督者",
                 "version": 1,
                 "name": "llmAgentflow",
                 "type": "LLM",
@@ -1919,12 +1919,12 @@
                     "llmMessages": [
                         {
                             "role": "system",
-                            "content": "<p>You are a supervisor tasked with managing a conversation between the following workers:</p><p>- Software Engineer</p><p>- Code Reviewer</p><p>Given the following user request, respond with the worker to act next.</p><p>Each worker will perform a task and respond with their results and status.</p><p>When finished, respond with FINISH.</p><p>Select strategically to minimize the number of steps taken.</p>"
+                            "content": "<p>你是一个监督者，负责管理以下工作者之间的对话：</p><p>- 软件工程师</p><p>- 代码审查员</p><p>根据用户请求，回复下一个应该执行的工作者。</p><p>每个工作者会执行任务并返回结果与状态。</p><p>当任务完成时，回复 FINISH。</p><p>请有策略地选择，尽量减少步骤数。</p>"
                         }
                     ],
                     "llmEnableMemory": true,
                     "llmMemoryType": "allMessages",
-                    "llmUserMessage": "<p>Given the conversation above, who should act next? Or should we FINISH? Select one of: SOFTWARE, REVIEWER</p>",
+                    "llmUserMessage": "<p>根据上方对话，下一步应该由谁来执行？还是应该 FINISH？请从以下选项中选一个：SOFTWARE、REVIEWER</p>",
                     "llmReturnResponseAs": "userMessage",
                     "llmStructuredOutput": [
                         {
@@ -1932,21 +1932,21 @@
                             "type": "enum",
                             "enumValues": "FINISH, SOFTWARE, REVIEWER",
                             "jsonSchema": "",
-                            "description": "next worker to act"
+                            "description": "下一个执行任务的工作者"
                         },
                         {
                             "key": "instructions",
                             "type": "string",
                             "enumValues": "",
                             "jsonSchema": "",
-                            "description": "The specific instructions of the sub-task the next worker should accomplish."
+                            "description": "下一个工作者需要完成的子任务的具体指令"
                         },
                         {
                             "key": "reasoning",
                             "type": "string",
                             "enumValues": "",
                             "jsonSchema": "",
-                            "description": "The reason why next worker is tasked to do the job"
+                            "description": "为何选择该工作者来执行任务的原因"
                         }
                     ],
                     "llmUpdateState": [

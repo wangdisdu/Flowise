@@ -1,6 +1,6 @@
 {
-    "description": "Translate text from one language to another",
-    "usecases": ["Basic"],
+    "description": "将文本从一种语言翻译为另一种语言",
+    "usecases": ["基本"],
     "nodes": [
         {
             "id": "startAgentflow_0",
@@ -19,98 +19,95 @@
                 "hideInput": true,
                 "baseClasses": ["Start"],
                 "category": "Agent Flows",
-                "description": "Starting point of the agentflow",
+                "description": "智能体流程的起始点",
                 "inputParams": [
                     {
-                        "label": "Input Type",
+                        "label": "输入类型",
                         "name": "startInputType",
                         "type": "options",
                         "options": [
                             {
-                                "label": "Chat Input",
+                                "label": "聊天输入",
                                 "name": "chatInput",
-                                "description": "Start the conversation with chat input"
+                                "description": "通过聊天输入开始对话"
                             },
                             {
-                                "label": "Form Input",
+                                "label": "表单输入",
                                 "name": "formInput",
-                                "description": "Start the workflow with form inputs"
+                                "description": "通过表单输入启动工作流"
                             }
                         ],
                         "default": "chatInput",
-                        "id": "startAgentflow_0-input-startInputType-options",
-                        "display": true
+                        "id": "startAgentflow_0-input-startInputType-options"
                     },
                     {
-                        "label": "Form Title",
+                        "label": "表单标题",
                         "name": "formTitle",
                         "type": "string",
-                        "placeholder": "Please Fill Out The Form",
+                        "placeholder": "请填写表单",
                         "show": {
                             "startInputType": "formInput"
                         },
-                        "id": "startAgentflow_0-input-formTitle-string",
-                        "display": false
+                        "id": "startAgentflow_0-input-formTitle-string"
                     },
                     {
-                        "label": "Form Description",
+                        "label": "表单描述",
                         "name": "formDescription",
                         "type": "string",
-                        "placeholder": "Complete all fields below to continue",
+                        "placeholder": "请填写以下所有字段以继续",
                         "show": {
                             "startInputType": "formInput"
                         },
-                        "id": "startAgentflow_0-input-formDescription-string",
-                        "display": false
+                        "id": "startAgentflow_0-input-formDescription-string"
                     },
                     {
-                        "label": "Form Input Types",
+                        "label": "表单输入类型",
                         "name": "formInputTypes",
-                        "description": "Specify the type of form input",
+                        "description": "指定表单输入的类型",
                         "type": "array",
                         "show": {
                             "startInputType": "formInput"
                         },
                         "array": [
                             {
-                                "label": "Type",
+                                "label": "类型",
                                 "name": "type",
                                 "type": "options",
                                 "options": [
                                     {
-                                        "label": "String",
+                                        "label": "字符串",
                                         "name": "string"
                                     },
                                     {
-                                        "label": "Number",
+                                        "label": "数字",
                                         "name": "number"
                                     },
                                     {
-                                        "label": "Boolean",
+                                        "label": "布尔值",
                                         "name": "boolean"
                                     },
                                     {
-                                        "label": "Options",
+                                        "label": "选项",
                                         "name": "options"
                                     }
                                 ],
                                 "default": "string"
                             },
                             {
-                                "label": "Label",
+                                "label": "标签",
                                 "name": "label",
                                 "type": "string",
-                                "placeholder": "Label for the input"
+                                "placeholder": "输入的标签"
                             },
                             {
-                                "label": "Variable Name",
+                                "label": "变量名",
                                 "name": "name",
                                 "type": "string",
-                                "placeholder": "Variable name for the input (must be camel case)",
-                                "description": "Variable name must be camel case. For example: firstName, lastName, etc."
+                                "placeholder": "输入的变量名（必须为驼峰命名）",
+                                "description": "变量名必须为驼峰命名。例如：firstName、lastName 等。"
                             },
                             {
-                                "label": "Add Options",
+                                "label": "添加选项",
                                 "name": "addOptions",
                                 "type": "array",
                                 "show": {
@@ -118,57 +115,53 @@
                                 },
                                 "array": [
                                     {
-                                        "label": "Option",
+                                        "label": "选项",
                                         "name": "option",
                                         "type": "string"
                                     }
                                 ]
                             }
                         ],
-                        "id": "startAgentflow_0-input-formInputTypes-array",
-                        "display": false
+                        "id": "startAgentflow_0-input-formInputTypes-array"
                     },
                     {
-                        "label": "Ephemeral Memory",
+                        "label": "临时记忆",
                         "name": "startEphemeralMemory",
                         "type": "boolean",
-                        "description": "Start fresh for every execution without past chat history",
+                        "description": "每次执行时从头开始，不使用过往聊天历史",
                         "optional": true,
-                        "id": "startAgentflow_0-input-startEphemeralMemory-boolean",
-                        "display": true
+                        "id": "startAgentflow_0-input-startEphemeralMemory-boolean"
                     },
                     {
-                        "label": "Flow State",
+                        "label": "流程状态",
                         "name": "startState",
-                        "description": "Runtime state during the execution of the workflow",
+                        "description": "工作流执行过程中的运行时状态",
                         "type": "array",
                         "optional": true,
                         "array": [
                             {
-                                "label": "Key",
+                                "label": "键",
                                 "name": "key",
                                 "type": "string",
                                 "placeholder": "Foo"
                             },
                             {
-                                "label": "Value",
+                                "label": "值",
                                 "name": "value",
                                 "type": "string",
                                 "placeholder": "Bar",
                                 "optional": true
                             }
                         ],
-                        "id": "startAgentflow_0-input-startState-array",
-                        "display": true
+                        "id": "startAgentflow_0-input-startState-array"
                     },
                     {
-                        "label": "Persist State",
+                        "label": "持久化状态",
                         "name": "startPersistState",
                         "type": "boolean",
-                        "description": "Persist the state in the same session",
+                        "description": "在同一会话中持久化状态",
                         "optional": true,
-                        "id": "startAgentflow_0-input-startPersistState-boolean",
-                        "display": true
+                        "id": "startAgentflow_0-input-startPersistState-boolean"
                     }
                 ],
                 "inputAnchors": [],
@@ -184,7 +177,7 @@
                 "outputAnchors": [
                     {
                         "id": "startAgentflow_0-output-startAgentflow",
-                        "label": "Start",
+                        "label": "开始",
                         "name": "startAgentflow"
                     }
                 ],
@@ -209,55 +202,55 @@
             "data": {
                 "id": "llmAgentflow_0",
                 "label": "Translator",
-                "version": 1,
+                "version": 1.1,
                 "name": "llmAgentflow",
                 "type": "LLM",
                 "color": "#64B5F6",
                 "baseClasses": ["LLM"],
                 "category": "Agent Flows",
-                "description": "Large language models to analyze user-provided inputs and generate responses",
+                "description": "大语言模型用于分析用户输入并生成响应",
                 "inputParams": [
                     {
-                        "label": "Model",
+                        "label": "模型",
                         "name": "llmModel",
                         "type": "asyncOptions",
                         "loadMethod": "listModels",
                         "loadConfig": true,
-                        "id": "llmAgentflow_0-input-llmModel-asyncOptions",
-                        "display": true
+                        "default": "__llmmodel_preset__",
+                        "id": "llmAgentflow_0-input-llmModel-asyncOptions"
                     },
                     {
-                        "label": "Messages",
+                        "label": "消息",
                         "name": "llmMessages",
                         "type": "array",
                         "optional": true,
                         "acceptVariable": true,
                         "array": [
                             {
-                                "label": "Role",
+                                "label": "角色",
                                 "name": "role",
                                 "type": "options",
                                 "options": [
                                     {
-                                        "label": "System",
+                                        "label": "系统",
                                         "name": "system"
                                     },
                                     {
-                                        "label": "Assistant",
+                                        "label": "助手",
                                         "name": "assistant"
                                     },
                                     {
-                                        "label": "Developer",
+                                        "label": "开发者",
                                         "name": "developer"
                                     },
                                     {
-                                        "label": "User",
+                                        "label": "用户",
                                         "name": "user"
                                     }
                                 ]
                             },
                             {
-                                "label": "Content",
+                                "label": "内容",
                                 "name": "content",
                                 "type": "string",
                                 "acceptVariable": true,
@@ -265,43 +258,41 @@
                                 "rows": 4
                             }
                         ],
-                        "id": "llmAgentflow_0-input-llmMessages-array",
-                        "display": true
+                        "id": "llmAgentflow_0-input-llmMessages-array"
                     },
                     {
-                        "label": "Enable Memory",
+                        "label": "启用记忆",
                         "name": "llmEnableMemory",
                         "type": "boolean",
-                        "description": "Enable memory for the conversation thread",
+                        "description": "为对话线程启用记忆功能",
                         "default": true,
                         "optional": true,
-                        "id": "llmAgentflow_0-input-llmEnableMemory-boolean",
-                        "display": true
+                        "id": "llmAgentflow_0-input-llmEnableMemory-boolean"
                     },
                     {
-                        "label": "Memory Type",
+                        "label": "记忆类型",
                         "name": "llmMemoryType",
                         "type": "options",
                         "options": [
                             {
-                                "label": "All Messages",
+                                "label": "所有消息",
                                 "name": "allMessages",
-                                "description": "Retrieve all messages from the conversation"
+                                "description": "检索对话中的所有消息"
                             },
                             {
-                                "label": "Window Size",
+                                "label": "窗口大小",
                                 "name": "windowSize",
-                                "description": "Uses a fixed window size to surface the last N messages"
+                                "description": "使用固定窗口大小获取最近 N 条消息"
                             },
                             {
-                                "label": "Conversation Summary",
+                                "label": "对话摘要",
                                 "name": "conversationSummary",
-                                "description": "Summarizes the whole conversation"
+                                "description": "对整个对话进行摘要"
                             },
                             {
-                                "label": "Conversation Summary Buffer",
+                                "label": "对话摘要缓冲",
                                 "name": "conversationSummaryBuffer",
-                                "description": "Summarize conversations once token limit is reached. Default to 2000"
+                                "description": "当达到 Token 限制时对对话进行摘要，默认为 2000"
                             }
                         ],
                         "optional": true,
@@ -309,115 +300,110 @@
                         "show": {
                             "llmEnableMemory": true
                         },
-                        "id": "llmAgentflow_0-input-llmMemoryType-options",
-                        "display": false
+                        "id": "llmAgentflow_0-input-llmMemoryType-options"
                     },
                     {
-                        "label": "Window Size",
+                        "label": "窗口大小",
                         "name": "llmMemoryWindowSize",
                         "type": "number",
                         "default": "20",
-                        "description": "Uses a fixed window size to surface the last N messages",
+                        "description": "使用固定窗口大小获取最近 N 条消息",
                         "show": {
                             "llmMemoryType": "windowSize"
                         },
-                        "id": "llmAgentflow_0-input-llmMemoryWindowSize-number",
-                        "display": false
+                        "id": "llmAgentflow_0-input-llmMemoryWindowSize-number"
                     },
                     {
-                        "label": "Max Token Limit",
+                        "label": "最大 Token 限制",
                         "name": "llmMemoryMaxTokenLimit",
                         "type": "number",
                         "default": "2000",
-                        "description": "Summarize conversations once token limit is reached. Default to 2000",
+                        "description": "当达到 Token 限制时对对话进行摘要，默认为 2000",
                         "show": {
                             "llmMemoryType": "conversationSummaryBuffer"
                         },
-                        "id": "llmAgentflow_0-input-llmMemoryMaxTokenLimit-number",
-                        "display": false
+                        "id": "llmAgentflow_0-input-llmMemoryMaxTokenLimit-number"
                     },
                     {
-                        "label": "Input Message",
+                        "label": "输入消息",
                         "name": "llmUserMessage",
                         "type": "string",
-                        "description": "Add an input message as user message at the end of the conversation",
+                        "description": "在对话末尾添加一条用户消息作为输入",
                         "rows": 4,
                         "optional": true,
                         "acceptVariable": true,
                         "show": {
                             "llmEnableMemory": true
                         },
-                        "id": "llmAgentflow_0-input-llmUserMessage-string",
-                        "display": false
+                        "id": "llmAgentflow_0-input-llmUserMessage-string"
                     },
                     {
-                        "label": "Return Response As",
+                        "label": "响应返回为",
                         "name": "llmReturnResponseAs",
                         "type": "options",
                         "options": [
                             {
-                                "label": "User Message",
+                                "label": "用户消息",
                                 "name": "userMessage"
                             },
                             {
-                                "label": "Assistant Message",
+                                "label": "助手消息",
                                 "name": "assistantMessage"
                             }
                         ],
                         "default": "userMessage",
-                        "id": "llmAgentflow_0-input-llmReturnResponseAs-options",
-                        "display": true
+                        "id": "llmAgentflow_0-input-llmReturnResponseAs-options"
                     },
                     {
-                        "label": "JSON Structured Output",
+                        "label": "JSON 结构化输出",
                         "name": "llmStructuredOutput",
-                        "description": "Instruct the LLM to give output in a JSON structured schema",
+                        "description": "指示 LLM 以 JSON 结构化格式输出结果",
                         "type": "array",
                         "optional": true,
                         "acceptVariable": true,
                         "array": [
                             {
-                                "label": "Key",
+                                "label": "键",
                                 "name": "key",
                                 "type": "string"
                             },
                             {
-                                "label": "Type",
+                                "label": "类型",
                                 "name": "type",
                                 "type": "options",
                                 "options": [
                                     {
-                                        "label": "String",
+                                        "label": "字符串",
                                         "name": "string"
                                     },
                                     {
-                                        "label": "String Array",
+                                        "label": "字符串数组",
                                         "name": "stringArray"
                                     },
                                     {
-                                        "label": "Number",
+                                        "label": "数字",
                                         "name": "number"
                                     },
                                     {
-                                        "label": "Boolean",
+                                        "label": "布尔值",
                                         "name": "boolean"
                                     },
                                     {
-                                        "label": "Enum",
+                                        "label": "枚举",
                                         "name": "enum"
                                     },
                                     {
-                                        "label": "JSON Array",
+                                        "label": "JSON 数组",
                                         "name": "jsonArray"
                                     }
                                 ]
                             },
                             {
-                                "label": "Enum Values",
+                                "label": "枚举值",
                                 "name": "enumValues",
                                 "type": "string",
                                 "placeholder": "value1, value2, value3",
-                                "description": "Enum values. Separated by comma",
+                                "description": "枚举值，用逗号分隔",
                                 "optional": true,
                                 "show": {
                                     "llmStructuredOutput[$index].type": "enum"
@@ -428,52 +414,50 @@
                                 "name": "jsonSchema",
                                 "type": "code",
                                 "placeholder": "{\n    \"answer\": {\n        \"type\": \"string\",\n        \"description\": \"Value of the answer\"\n    },\n    \"reason\": {\n        \"type\": \"string\",\n        \"description\": \"Reason for the answer\"\n    },\n    \"optional\": {\n        \"type\": \"boolean\"\n    },\n    \"count\": {\n        \"type\": \"number\"\n    },\n    \"children\": {\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"value\": {\n                    \"type\": \"string\",\n                    \"description\": \"Value of the children's answer\"\n                }\n            }\n        }\n    }\n}",
-                                "description": "JSON schema for the structured output",
+                                "description": "结构化输出的 JSON 模式",
                                 "optional": true,
+                                "hideCodeExecute": true,
                                 "show": {
                                     "llmStructuredOutput[$index].type": "jsonArray"
                                 }
                             },
                             {
-                                "label": "Description",
+                                "label": "描述",
                                 "name": "description",
                                 "type": "string",
-                                "placeholder": "Description of the key"
+                                "placeholder": "键的描述"
                             }
                         ],
-                        "id": "llmAgentflow_0-input-llmStructuredOutput-array",
-                        "display": true
+                        "id": "llmAgentflow_0-input-llmStructuredOutput-array"
                     },
                     {
-                        "label": "Update Flow State",
+                        "label": "更新流程状态",
                         "name": "llmUpdateState",
-                        "description": "Update runtime state during the execution of the workflow",
+                        "description": "在工作流执行过程中更新运行时状态",
                         "type": "array",
                         "optional": true,
                         "acceptVariable": true,
                         "array": [
                             {
-                                "label": "Key",
+                                "label": "键",
                                 "name": "key",
                                 "type": "asyncOptions",
-                                "loadMethod": "listRuntimeStateKeys",
-                                "freeSolo": true
+                                "loadMethod": "listRuntimeStateKeys"
                             },
                             {
-                                "label": "Value",
+                                "label": "值",
                                 "name": "value",
                                 "type": "string",
                                 "acceptVariable": true,
                                 "acceptNodeOutputAsVariable": true
                             }
                         ],
-                        "id": "llmAgentflow_0-input-llmUpdateState-array",
-                        "display": true
+                        "id": "llmAgentflow_0-input-llmUpdateState-array"
                     }
                 ],
                 "inputAnchors": [],
                 "inputs": {
-                    "llmModel": "chatGoogleGenerativeAI",
+                    "llmModel": "__llmmodel_preset__",
                     "llmMessages": [
                         {
                             "role": "system",
@@ -485,30 +469,18 @@
                         }
                     ],
                     "llmEnableMemory": false,
+                    "llmMemoryType": "allMessages",
+                    "llmMemoryWindowSize": "20",
+                    "llmMemoryMaxTokenLimit": "2000",
+                    "llmUserMessage": "",
                     "llmReturnResponseAs": "userMessage",
                     "llmStructuredOutput": "",
-                    "llmUpdateState": "",
-                    "llmModelConfig": {
-                        "cache": "",
-                        "contextCache": "",
-                        "modelName": "gemini-2.0-flash",
-                        "customModelName": "",
-                        "temperature": 0.9,
-                        "streaming": true,
-                        "maxOutputTokens": "",
-                        "topP": "",
-                        "topK": "",
-                        "harmCategory": "",
-                        "harmBlockThreshold": "",
-                        "baseUrl": "",
-                        "allowImageUploads": "",
-                        "llmModel": "chatGoogleGenerativeAI"
-                    }
+                    "llmUpdateState": ""
                 },
                 "outputAnchors": [
                     {
                         "id": "llmAgentflow_0-output-llmAgentflow",
-                        "label": "LLM",
+                        "label": "大语言模型",
                         "name": "llmAgentflow"
                     }
                 ],

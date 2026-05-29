@@ -18,17 +18,15 @@ export function isInvalidDateTime(dateTime: unknown): boolean {
 }
 
 export function isInvalidPassword(password: unknown): boolean {
-    // Minimum Length: At least 8 characters
-    // Maximum Length: No more than 128 characters
-    // Lowercase Letter: Must contain at least one lowercase letter (a-z)
-    // Uppercase Letter: Must contain at least one uppercase letter (A-Z)
-    // Digit: Must contain at least one number (0-9)
-    // Special Character: Must contain at least one special character (anything that's not a letter or number)
+    // EASYAI-PATCH: 去掉「必须含大写字母」要求,让统一密码 `admin@123` 通过校验。
+    // easy-ai / Langfuse / RAGFlow 都用 admin@easyai.com / admin@123 统一凭据
+    // (见 memory: unified-admin-credentials),Flowise 原版规则会拒 admin@123(缺大写)。
+    // 仅放宽大写要求,其他规则(长度/小写/数字/特殊字符)保留。
     if (!password || typeof password !== 'string' || password.length > 128) {
         return true
     }
 
-    const regexPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/
+    const regexPassword = /^(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/
     return !regexPassword.test(password)
 }
 
@@ -46,7 +44,7 @@ export function validatePasswordOrThrow(password: unknown): void {
 
     const errors: string[] = []
     if (!/(?=.*[a-z])/.test(password)) errors.push('at least one lowercase letter')
-    if (!/(?=.*[A-Z])/.test(password)) errors.push('at least one uppercase letter')
+    // EASYAI-PATCH: 去掉大写检查(见上面 isInvalidPassword)
     if (!/(?=.*\d)/.test(password)) errors.push('at least one number')
     if (!/(?=.*[^a-zA-Z0-9])/.test(password)) errors.push('at least one special character')
     if (password.length < 8) errors.push('minimum length of 8 characters')

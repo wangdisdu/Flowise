@@ -1,0 +1,974 @@
+{
+    "description": "收到告警文本后自动归类（数据库/中间件/网络/其他）并路由到对应值班组",
+    "usecases": ["运维"],
+    "nodes": [
+        {
+            "id": "startAgentflow_0",
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "data": {
+                "id": "startAgentflow_0",
+                "label": "Start",
+                "name": "startAgentflow",
+                "version": 1.1,
+                "type": "Start",
+                "color": "#7EE787",
+                "category": "Agent Flows",
+                "description": "智能体流程的起始点",
+                "baseClasses": ["Start"],
+                "inputParams": [
+                    {
+                        "label": "输入类型",
+                        "name": "startInputType",
+                        "type": "options",
+                        "options": [
+                            {
+                                "label": "聊天输入",
+                                "name": "chatInput",
+                                "description": "通过聊天输入开始对话"
+                            },
+                            {
+                                "label": "表单输入",
+                                "name": "formInput",
+                                "description": "通过表单输入启动工作流"
+                            }
+                        ],
+                        "default": "chatInput",
+                        "id": "startAgentflow_0-input-startInputType-options"
+                    },
+                    {
+                        "label": "表单标题",
+                        "name": "formTitle",
+                        "type": "string",
+                        "placeholder": "请填写表单",
+                        "show": {
+                            "startInputType": "formInput"
+                        },
+                        "id": "startAgentflow_0-input-formTitle-string"
+                    },
+                    {
+                        "label": "表单描述",
+                        "name": "formDescription",
+                        "type": "string",
+                        "placeholder": "请填写以下所有字段以继续",
+                        "show": {
+                            "startInputType": "formInput"
+                        },
+                        "id": "startAgentflow_0-input-formDescription-string"
+                    },
+                    {
+                        "label": "表单输入类型",
+                        "name": "formInputTypes",
+                        "description": "指定表单输入的类型",
+                        "type": "array",
+                        "show": {
+                            "startInputType": "formInput"
+                        },
+                        "array": [
+                            {
+                                "label": "类型",
+                                "name": "type",
+                                "type": "options",
+                                "options": [
+                                    {
+                                        "label": "字符串",
+                                        "name": "string"
+                                    },
+                                    {
+                                        "label": "数字",
+                                        "name": "number"
+                                    },
+                                    {
+                                        "label": "布尔值",
+                                        "name": "boolean"
+                                    },
+                                    {
+                                        "label": "选项",
+                                        "name": "options"
+                                    }
+                                ],
+                                "default": "string"
+                            },
+                            {
+                                "label": "标签",
+                                "name": "label",
+                                "type": "string",
+                                "placeholder": "输入的标签"
+                            },
+                            {
+                                "label": "变量名",
+                                "name": "name",
+                                "type": "string",
+                                "placeholder": "输入的变量名（必须为驼峰命名）",
+                                "description": "变量名必须为驼峰命名。例如：firstName、lastName 等。"
+                            },
+                            {
+                                "label": "添加选项",
+                                "name": "addOptions",
+                                "type": "array",
+                                "show": {
+                                    "formInputTypes[$index].type": "options"
+                                },
+                                "array": [
+                                    {
+                                        "label": "选项",
+                                        "name": "option",
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        ],
+                        "id": "startAgentflow_0-input-formInputTypes-array"
+                    },
+                    {
+                        "label": "临时记忆",
+                        "name": "startEphemeralMemory",
+                        "type": "boolean",
+                        "description": "每次执行时从头开始，不使用过往聊天历史",
+                        "optional": true,
+                        "id": "startAgentflow_0-input-startEphemeralMemory-boolean"
+                    },
+                    {
+                        "label": "流程状态",
+                        "name": "startState",
+                        "description": "工作流执行过程中的运行时状态",
+                        "type": "array",
+                        "optional": true,
+                        "array": [
+                            {
+                                "label": "键",
+                                "name": "key",
+                                "type": "string",
+                                "placeholder": "Foo"
+                            },
+                            {
+                                "label": "值",
+                                "name": "value",
+                                "type": "string",
+                                "placeholder": "Bar",
+                                "optional": true
+                            }
+                        ],
+                        "id": "startAgentflow_0-input-startState-array"
+                    },
+                    {
+                        "label": "持久化状态",
+                        "name": "startPersistState",
+                        "type": "boolean",
+                        "description": "在同一会话中持久化状态",
+                        "optional": true,
+                        "id": "startAgentflow_0-input-startPersistState-boolean"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [
+                    {
+                        "id": "startAgentflow_0-output-startAgentflow",
+                        "label": "开始",
+                        "name": "startAgentflow"
+                    }
+                ],
+                "inputs": {
+                    "startInputType": "chatInput",
+                    "formTitle": "运维告警",
+                    "formDescription": "粘贴或描述告警内容",
+                    "formInputTypes": "",
+                    "startEphemeralMemory": true,
+                    "startState": [],
+                    "startPersistState": ""
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 0,
+                "y": 0
+            },
+            "selected": false,
+            "dragging": false
+        },
+        {
+            "id": "llmAgentflow_0",
+            "position": {
+                "x": 250,
+                "y": 0
+            },
+            "data": {
+                "id": "llmAgentflow_0",
+                "label": "分类与判级",
+                "name": "llmAgentflow",
+                "version": 1.1,
+                "type": "LLM",
+                "color": "#64B5F6",
+                "category": "Agent Flows",
+                "description": "大语言模型用于分析用户输入并生成响应",
+                "baseClasses": ["LLM"],
+                "inputParams": [
+                    {
+                        "label": "模型",
+                        "name": "llmModel",
+                        "type": "asyncOptions",
+                        "loadMethod": "listModels",
+                        "loadConfig": true,
+                        "default": "__llmmodel_preset__",
+                        "id": "llmAgentflow_0-input-llmModel-asyncOptions"
+                    },
+                    {
+                        "label": "消息",
+                        "name": "llmMessages",
+                        "type": "array",
+                        "optional": true,
+                        "acceptVariable": true,
+                        "array": [
+                            {
+                                "label": "角色",
+                                "name": "role",
+                                "type": "options",
+                                "options": [
+                                    {
+                                        "label": "系统",
+                                        "name": "system"
+                                    },
+                                    {
+                                        "label": "助手",
+                                        "name": "assistant"
+                                    },
+                                    {
+                                        "label": "开发者",
+                                        "name": "developer"
+                                    },
+                                    {
+                                        "label": "用户",
+                                        "name": "user"
+                                    }
+                                ]
+                            },
+                            {
+                                "label": "内容",
+                                "name": "content",
+                                "type": "string",
+                                "acceptVariable": true,
+                                "generateInstruction": true,
+                                "rows": 4
+                            }
+                        ],
+                        "id": "llmAgentflow_0-input-llmMessages-array"
+                    },
+                    {
+                        "label": "启用记忆",
+                        "name": "llmEnableMemory",
+                        "type": "boolean",
+                        "description": "为对话线程启用记忆功能",
+                        "default": true,
+                        "optional": true,
+                        "id": "llmAgentflow_0-input-llmEnableMemory-boolean"
+                    },
+                    {
+                        "label": "记忆类型",
+                        "name": "llmMemoryType",
+                        "type": "options",
+                        "options": [
+                            {
+                                "label": "所有消息",
+                                "name": "allMessages",
+                                "description": "检索对话中的所有消息"
+                            },
+                            {
+                                "label": "窗口大小",
+                                "name": "windowSize",
+                                "description": "使用固定窗口大小获取最近 N 条消息"
+                            },
+                            {
+                                "label": "对话摘要",
+                                "name": "conversationSummary",
+                                "description": "对整个对话进行摘要"
+                            },
+                            {
+                                "label": "对话摘要缓冲",
+                                "name": "conversationSummaryBuffer",
+                                "description": "当达到 Token 限制时对对话进行摘要，默认为 2000"
+                            }
+                        ],
+                        "optional": true,
+                        "default": "allMessages",
+                        "show": {
+                            "llmEnableMemory": true
+                        },
+                        "id": "llmAgentflow_0-input-llmMemoryType-options"
+                    },
+                    {
+                        "label": "窗口大小",
+                        "name": "llmMemoryWindowSize",
+                        "type": "number",
+                        "default": "20",
+                        "description": "使用固定窗口大小获取最近 N 条消息",
+                        "show": {
+                            "llmMemoryType": "windowSize"
+                        },
+                        "id": "llmAgentflow_0-input-llmMemoryWindowSize-number"
+                    },
+                    {
+                        "label": "最大 Token 限制",
+                        "name": "llmMemoryMaxTokenLimit",
+                        "type": "number",
+                        "default": "2000",
+                        "description": "当达到 Token 限制时对对话进行摘要，默认为 2000",
+                        "show": {
+                            "llmMemoryType": "conversationSummaryBuffer"
+                        },
+                        "id": "llmAgentflow_0-input-llmMemoryMaxTokenLimit-number"
+                    },
+                    {
+                        "label": "输入消息",
+                        "name": "llmUserMessage",
+                        "type": "string",
+                        "description": "在对话末尾添加一条用户消息作为输入",
+                        "rows": 4,
+                        "optional": true,
+                        "acceptVariable": true,
+                        "show": {
+                            "llmEnableMemory": true
+                        },
+                        "id": "llmAgentflow_0-input-llmUserMessage-string"
+                    },
+                    {
+                        "label": "响应返回为",
+                        "name": "llmReturnResponseAs",
+                        "type": "options",
+                        "options": [
+                            {
+                                "label": "用户消息",
+                                "name": "userMessage"
+                            },
+                            {
+                                "label": "助手消息",
+                                "name": "assistantMessage"
+                            }
+                        ],
+                        "default": "userMessage",
+                        "id": "llmAgentflow_0-input-llmReturnResponseAs-options"
+                    },
+                    {
+                        "label": "JSON 结构化输出",
+                        "name": "llmStructuredOutput",
+                        "description": "指示 LLM 以 JSON 结构化格式输出结果",
+                        "type": "array",
+                        "optional": true,
+                        "acceptVariable": true,
+                        "array": [
+                            {
+                                "label": "键",
+                                "name": "key",
+                                "type": "string"
+                            },
+                            {
+                                "label": "类型",
+                                "name": "type",
+                                "type": "options",
+                                "options": [
+                                    {
+                                        "label": "字符串",
+                                        "name": "string"
+                                    },
+                                    {
+                                        "label": "字符串数组",
+                                        "name": "stringArray"
+                                    },
+                                    {
+                                        "label": "数字",
+                                        "name": "number"
+                                    },
+                                    {
+                                        "label": "布尔值",
+                                        "name": "boolean"
+                                    },
+                                    {
+                                        "label": "枚举",
+                                        "name": "enum"
+                                    },
+                                    {
+                                        "label": "JSON 数组",
+                                        "name": "jsonArray"
+                                    }
+                                ]
+                            },
+                            {
+                                "label": "枚举值",
+                                "name": "enumValues",
+                                "type": "string",
+                                "placeholder": "value1, value2, value3",
+                                "description": "枚举值，用逗号分隔",
+                                "optional": true,
+                                "show": {
+                                    "llmStructuredOutput[$index].type": "enum"
+                                }
+                            },
+                            {
+                                "label": "JSON Schema",
+                                "name": "jsonSchema",
+                                "type": "code",
+                                "placeholder": "{\n    \"answer\": {\n        \"type\": \"string\",\n        \"description\": \"Value of the answer\"\n    },\n    \"reason\": {\n        \"type\": \"string\",\n        \"description\": \"Reason for the answer\"\n    },\n    \"optional\": {\n        \"type\": \"boolean\"\n    },\n    \"count\": {\n        \"type\": \"number\"\n    },\n    \"children\": {\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"value\": {\n                    \"type\": \"string\",\n                    \"description\": \"Value of the children's answer\"\n                }\n            }\n        }\n    }\n}",
+                                "description": "结构化输出的 JSON 模式",
+                                "optional": true,
+                                "hideCodeExecute": true,
+                                "show": {
+                                    "llmStructuredOutput[$index].type": "jsonArray"
+                                }
+                            },
+                            {
+                                "label": "描述",
+                                "name": "description",
+                                "type": "string",
+                                "placeholder": "键的描述"
+                            }
+                        ],
+                        "id": "llmAgentflow_0-input-llmStructuredOutput-array"
+                    },
+                    {
+                        "label": "更新流程状态",
+                        "name": "llmUpdateState",
+                        "description": "在工作流执行过程中更新运行时状态",
+                        "type": "array",
+                        "optional": true,
+                        "acceptVariable": true,
+                        "array": [
+                            {
+                                "label": "键",
+                                "name": "key",
+                                "type": "asyncOptions",
+                                "loadMethod": "listRuntimeStateKeys"
+                            },
+                            {
+                                "label": "值",
+                                "name": "value",
+                                "type": "string",
+                                "acceptVariable": true,
+                                "acceptNodeOutputAsVariable": true
+                            }
+                        ],
+                        "id": "llmAgentflow_0-input-llmUpdateState-array"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [
+                    {
+                        "id": "llmAgentflow_0-output-llmAgentflow",
+                        "label": "大语言模型",
+                        "name": "llmAgentflow"
+                    }
+                ],
+                "inputs": {
+                    "llmModel": "__llmmodel_preset__",
+                    "llmMessages": [
+                        {
+                            "role": "system",
+                            "content": "<p>你是银行运维工程师助手。根据用户输入的告警文本，判断告警归属和处置等级。</p><p>输出严格 JSON：{\"category\":\"db|middleware|network|application|other\",\"level\":\"P1|P2|P3|P4\",\"summary\":\"一句话归因\"}</p><p>不要输出 JSON 以外的任何内容。</p>"
+                        }
+                    ],
+                    "llmEnableMemory": false,
+                    "llmMemoryType": "allMessages",
+                    "llmMemoryWindowSize": "20",
+                    "llmMemoryMaxTokenLimit": "2000",
+                    "llmUserMessage": "",
+                    "llmReturnResponseAs": "userMessage",
+                    "llmStructuredOutput": "",
+                    "llmUpdateState": ""
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 250,
+                "y": 0
+            },
+            "selected": false,
+            "dragging": false
+        },
+        {
+            "id": "conditionAgentAgentflow_0",
+            "position": {
+                "x": 500,
+                "y": 0
+            },
+            "data": {
+                "id": "conditionAgentAgentflow_0",
+                "label": "路由到处置组",
+                "name": "conditionAgentAgentflow",
+                "version": 2,
+                "type": "ConditionAgent",
+                "color": "#ff8fab",
+                "category": "Agent Flows",
+                "description": "利用智能体根据动态条件拆分流程",
+                "baseClasses": ["ConditionAgent"],
+                "inputParams": [
+                    {
+                        "label": "模型",
+                        "name": "conditionAgentModel",
+                        "type": "asyncOptions",
+                        "loadMethod": "listModels",
+                        "loadConfig": true,
+                        "default": "__llmmodel_preset__",
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentModel-asyncOptions"
+                    },
+                    {
+                        "label": "指令",
+                        "name": "conditionAgentInstructions",
+                        "type": "string",
+                        "description": "条件智能体应执行的通用指令",
+                        "rows": 4,
+                        "acceptVariable": true,
+                        "placeholder": "判断用户是否对学习 AI 感兴趣",
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentInstructions-string"
+                    },
+                    {
+                        "label": "输入",
+                        "name": "conditionAgentInput",
+                        "type": "string",
+                        "description": "条件智能体使用的输入",
+                        "rows": 4,
+                        "acceptVariable": true,
+                        "default": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"question\" data-label=\"question\">{{ question }}</span> </p>",
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentInput-string"
+                    },
+                    {
+                        "label": "场景",
+                        "name": "conditionAgentScenarios",
+                        "description": "定义用作流程拆分条件的场景",
+                        "type": "array",
+                        "array": [
+                            {
+                                "label": "场景",
+                                "name": "scenario",
+                                "type": "string",
+                                "placeholder": "用户正在询问披萨"
+                            }
+                        ],
+                        "minItems": 1,
+                        "default": [
+                            {
+                                "scenario": ""
+                            },
+                            {
+                                "scenario": ""
+                            }
+                        ],
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentScenarios-array"
+                    },
+                    {
+                        "label": "启用记忆",
+                        "name": "conditionAgentEnableMemory",
+                        "type": "boolean",
+                        "description": "为对话线程启用记忆功能",
+                        "default": true,
+                        "optional": true,
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentEnableMemory-boolean"
+                    },
+                    {
+                        "label": "记忆类型",
+                        "name": "conditionAgentMemoryType",
+                        "type": "options",
+                        "options": [
+                            {
+                                "label": "所有消息",
+                                "name": "allMessages",
+                                "description": "检索对话中的所有消息"
+                            },
+                            {
+                                "label": "窗口大小",
+                                "name": "windowSize",
+                                "description": "使用固定窗口大小获取最近 N 条消息"
+                            },
+                            {
+                                "label": "对话摘要",
+                                "name": "conversationSummary",
+                                "description": "对整个对话进行摘要"
+                            },
+                            {
+                                "label": "对话摘要缓冲",
+                                "name": "conversationSummaryBuffer",
+                                "description": "当达到 Token 限制时对对话进行摘要，默认为 2000"
+                            }
+                        ],
+                        "optional": true,
+                        "default": "allMessages",
+                        "show": {
+                            "conditionAgentEnableMemory": true
+                        },
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentMemoryType-options"
+                    },
+                    {
+                        "label": "窗口大小",
+                        "name": "conditionAgentMemoryWindowSize",
+                        "type": "number",
+                        "default": "20",
+                        "description": "使用固定窗口大小获取最近 N 条消息",
+                        "show": {
+                            "conditionAgentMemoryType": "windowSize"
+                        },
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentMemoryWindowSize-number"
+                    },
+                    {
+                        "label": "最大 Token 限制",
+                        "name": "conditionAgentMemoryMaxTokenLimit",
+                        "type": "number",
+                        "default": "2000",
+                        "description": "当达到 Token 限制时对对话进行摘要，默认为 2000",
+                        "show": {
+                            "conditionAgentMemoryType": "conversationSummaryBuffer"
+                        },
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentMemoryMaxTokenLimit-number"
+                    },
+                    {
+                        "label": "覆盖系统提示词",
+                        "name": "conditionAgentOverrideSystemPrompt",
+                        "type": "boolean",
+                        "description": "覆盖条件智能体的初始系统提示词",
+                        "optional": true,
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentOverrideSystemPrompt-boolean"
+                    },
+                    {
+                        "label": "条件智能体系统提示词",
+                        "name": "conditionAgentSystemPrompt",
+                        "type": "string",
+                        "rows": 4,
+                        "optional": true,
+                        "acceptVariable": true,
+                        "default": "<p>You are part of a multi-agent system designed to make agent coordination and execution easy. Your task is to analyze the given input and select one matching scenario from a provided set of scenarios.</p>\n    <ul>\n        <li><strong>Input</strong>: A string representing the user's query, message or data.</li>\n        <li><strong>Scenarios</strong>: A list of predefined scenarios that relate to the input.</li>\n        <li><strong>Instruction</strong>: Determine which of the provided scenarios is the best fit for the input.</li>\n    </ul>\n    <h2>Steps</h2>\n    <ol>\n        <li><strong>Read the input string</strong> and the list of scenarios.</li>\n        <li><strong>Analyze the content of the input</strong> to identify its main topic or intention.</li>\n        <li><strong>Compare the input with each scenario</strong>: Evaluate how well the input's topic or intention aligns with each of the provided scenarios and select the one that is the best fit.</li>\n        <li><strong>Output the result</strong>: Return the selected scenario in the specified JSON format.</li>\n    </ol>\n    <h2>Output Format</h2>\n    <p>Output should be a JSON object that names the selected scenario, like this: <code>{\"output\": \"<selected_scenario_name>\"}</code>. No explanation is needed.</p>\n    <h2>Examples</h2>\n    <ol>\n       <li>\n            <p><strong>Input</strong>: <code>{\"input\": \"Hello\", \"scenarios\": [\"user is asking about AI\", \"user is not asking about AI\"], \"instruction\": \"Your task is to check if the user is asking about AI.\"}</code></p>\n            <p><strong>Output</strong>: <code>{\"output\": \"user is not asking about AI\"}</code></p>\n        </li>\n        <li>\n            <p><strong>Input</strong>: <code>{\"input\": \"What is AIGC?\", \"scenarios\": [\"user is asking about AI\", \"user is asking about the weather\"], \"instruction\": \"Your task is to check and see if the user is asking a topic about AI.\"}</code></p>\n            <p><strong>Output</strong>: <code>{\"output\": \"user is asking about AI\"}</code></p>\n        </li>\n        <li>\n            <p><strong>Input</strong>: <code>{\"input\": \"Can you explain deep learning?\", \"scenarios\": [\"user is interested in AI topics\", \"user wants to order food\"], \"instruction\": \"Determine if the user is interested in learning about AI.\"}</code></p>\n            <p><strong>Output</strong>: <code>{\"output\": \"user is interested in AI topics\"}</code></p>\n        </li>\n    </ol>\n    <h2>Note</h2>\n    <ul>\n        <li>Ensure that the input scenarios align well with potential user queries for accurate matching.</li>\n        <li>DO NOT include anything other than the JSON in your response.</li>\n    </ul>",
+                        "description": "仅限专家使用。修改此项可能显著改变智能体行为。如不确定请保持默认值",
+                        "show": {
+                            "conditionAgentOverrideSystemPrompt": true
+                        },
+                        "id": "conditionAgentAgentflow_0-input-conditionAgentSystemPrompt-string"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [
+                    {
+                        "id": "conditionAgentAgentflow_0-output-0",
+                        "label": "条件智能体",
+                        "name": "conditionAgentAgentflow"
+                    },
+                    {
+                        "id": "conditionAgentAgentflow_0-output-1",
+                        "label": "条件智能体",
+                        "name": "conditionAgentAgentflow"
+                    },
+                    {
+                        "id": "conditionAgentAgentflow_0-output-2",
+                        "label": "条件智能体",
+                        "name": "conditionAgentAgentflow"
+                    },
+                    {
+                        "id": "conditionAgentAgentflow_0-output-3",
+                        "label": "条件智能体",
+                        "name": "conditionAgentAgentflow"
+                    }
+                ],
+                "inputs": {
+                    "conditionAgentModel": "__llmmodel_preset__",
+                    "conditionAgentInstructions": "根据上一步的 JSON 输出中的 category 字段，路由到对应分支",
+                    "conditionAgentInput": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"llmAgentflow_0\" data-label=\"llmAgentflow_0\">{{ llmAgentflow_0 }}</span></p>",
+                    "conditionAgentScenarios": [
+                        {
+                            "scenario": "category 为 db，数据库类告警"
+                        },
+                        {
+                            "scenario": "category 为 middleware，中间件/消息队列类告警"
+                        },
+                        {
+                            "scenario": "category 为 network，网络/链路类告警"
+                        },
+                        {
+                            "scenario": "其他类别（application 或 other），由值班统一处置"
+                        }
+                    ],
+                    "conditionAgentEnableMemory": false,
+                    "conditionAgentMemoryType": "allMessages",
+                    "conditionAgentMemoryWindowSize": "20",
+                    "conditionAgentMemoryMaxTokenLimit": "2000",
+                    "conditionAgentOverrideSystemPrompt": "",
+                    "conditionAgentSystemPrompt": "<p>You are part of a multi-agent system designed to make agent coordination and execution easy. Your task is to analyze the given input and select one matching scenario from a provided set of scenarios.</p>\n    <ul>\n        <li><strong>Input</strong>: A string representing the user's query, message or data.</li>\n        <li><strong>Scenarios</strong>: A list of predefined scenarios that relate to the input.</li>\n        <li><strong>Instruction</strong>: Determine which of the provided scenarios is the best fit for the input.</li>\n    </ul>\n    <h2>Steps</h2>\n    <ol>\n        <li><strong>Read the input string</strong> and the list of scenarios.</li>\n        <li><strong>Analyze the content of the input</strong> to identify its main topic or intention.</li>\n        <li><strong>Compare the input with each scenario</strong>: Evaluate how well the input's topic or intention aligns with each of the provided scenarios and select the one that is the best fit.</li>\n        <li><strong>Output the result</strong>: Return the selected scenario in the specified JSON format.</li>\n    </ol>\n    <h2>Output Format</h2>\n    <p>Output should be a JSON object that names the selected scenario, like this: <code>{\"output\": \"<selected_scenario_name>\"}</code>. No explanation is needed.</p>\n    <h2>Examples</h2>\n    <ol>\n       <li>\n            <p><strong>Input</strong>: <code>{\"input\": \"Hello\", \"scenarios\": [\"user is asking about AI\", \"user is not asking about AI\"], \"instruction\": \"Your task is to check if the user is asking about AI.\"}</code></p>\n            <p><strong>Output</strong>: <code>{\"output\": \"user is not asking about AI\"}</code></p>\n        </li>\n        <li>\n            <p><strong>Input</strong>: <code>{\"input\": \"What is AIGC?\", \"scenarios\": [\"user is asking about AI\", \"user is asking about the weather\"], \"instruction\": \"Your task is to check and see if the user is asking a topic about AI.\"}</code></p>\n            <p><strong>Output</strong>: <code>{\"output\": \"user is asking about AI\"}</code></p>\n        </li>\n        <li>\n            <p><strong>Input</strong>: <code>{\"input\": \"Can you explain deep learning?\", \"scenarios\": [\"user is interested in AI topics\", \"user wants to order food\"], \"instruction\": \"Determine if the user is interested in learning about AI.\"}</code></p>\n            <p><strong>Output</strong>: <code>{\"output\": \"user is interested in AI topics\"}</code></p>\n        </li>\n    </ol>\n    <h2>Note</h2>\n    <ul>\n        <li>Ensure that the input scenarios align well with potential user queries for accurate matching.</li>\n        <li>DO NOT include anything other than the JSON in your response.</li>\n    </ul>"
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 500,
+                "y": 0
+            },
+            "selected": false,
+            "dragging": false
+        },
+        {
+            "id": "directReplyAgentflow_0",
+            "position": {
+                "x": 800,
+                "y": -180
+            },
+            "data": {
+                "id": "directReplyAgentflow_0",
+                "label": "→ DBA 值班",
+                "name": "directReplyAgentflow",
+                "version": 1,
+                "type": "DirectReply",
+                "color": "#4DDBBB",
+                "category": "Agent Flows",
+                "description": "直接向用户回复消息",
+                "baseClasses": ["DirectReply"],
+                "inputParams": [
+                    {
+                        "label": "消息",
+                        "name": "directReplyMessage",
+                        "type": "string",
+                        "rows": 4,
+                        "acceptVariable": true,
+                        "id": "directReplyAgentflow_0-input-directReplyMessage-string"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [],
+                "inputs": {
+                    "directReplyMessage": "<p><strong>处置建议（数据库）：</strong></p><ol><li><p>立即检查主备复制延迟、慢查询、连接数；</p></li><li><p>联系数据库 DBA 值班同学，电话 1234；</p></li><li><p>等级与归因：<span class=\"variable\" data-type=\"mention\" data-id=\"llmAgentflow_0\" data-label=\"llmAgentflow_0\">{{ llmAgentflow_0 }}</span></p></li></ol>"
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 800,
+                "y": -180
+            },
+            "selected": false,
+            "dragging": false
+        },
+        {
+            "id": "directReplyAgentflow_1",
+            "position": {
+                "x": 800,
+                "y": -60
+            },
+            "data": {
+                "id": "directReplyAgentflow_1",
+                "label": "→ 中间件值班",
+                "name": "directReplyAgentflow",
+                "version": 1,
+                "type": "DirectReply",
+                "color": "#4DDBBB",
+                "category": "Agent Flows",
+                "description": "直接向用户回复消息",
+                "baseClasses": ["DirectReply"],
+                "inputParams": [
+                    {
+                        "label": "消息",
+                        "name": "directReplyMessage",
+                        "type": "string",
+                        "rows": 4,
+                        "acceptVariable": true,
+                        "id": "directReplyAgentflow_1-input-directReplyMessage-string"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [],
+                "inputs": {
+                    "directReplyMessage": "<p><strong>处置建议（中间件）：</strong></p><ol><li><p>检查 MQ 堆积、消费延迟、节点状态；</p></li><li><p>联系中间件团队值班，电话 2345；</p></li><li><p>等级与归因：<span class=\"variable\" data-type=\"mention\" data-id=\"llmAgentflow_0\" data-label=\"llmAgentflow_0\">{{ llmAgentflow_0 }}</span></p></li></ol>"
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 800,
+                "y": -60
+            },
+            "selected": false,
+            "dragging": false
+        },
+        {
+            "id": "directReplyAgentflow_2",
+            "position": {
+                "x": 800,
+                "y": 60
+            },
+            "data": {
+                "id": "directReplyAgentflow_2",
+                "label": "→ 网络值班",
+                "name": "directReplyAgentflow",
+                "version": 1,
+                "type": "DirectReply",
+                "color": "#4DDBBB",
+                "category": "Agent Flows",
+                "description": "直接向用户回复消息",
+                "baseClasses": ["DirectReply"],
+                "inputParams": [
+                    {
+                        "label": "消息",
+                        "name": "directReplyMessage",
+                        "type": "string",
+                        "rows": 4,
+                        "acceptVariable": true,
+                        "id": "directReplyAgentflow_2-input-directReplyMessage-string"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [],
+                "inputs": {
+                    "directReplyMessage": "<p><strong>处置建议（网络）：</strong></p><ol><li><p>检查链路丢包、出口带宽、防火墙策略；</p></li><li><p>联系网络团队值班，电话 3456；</p></li><li><p>等级与归因：<span class=\"variable\" data-type=\"mention\" data-id=\"llmAgentflow_0\" data-label=\"llmAgentflow_0\">{{ llmAgentflow_0 }}</span></p></li></ol>"
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 800,
+                "y": 60
+            },
+            "selected": false,
+            "dragging": false
+        },
+        {
+            "id": "directReplyAgentflow_3",
+            "position": {
+                "x": 800,
+                "y": 180
+            },
+            "data": {
+                "id": "directReplyAgentflow_3",
+                "label": "→ 值班统一处置",
+                "name": "directReplyAgentflow",
+                "version": 1,
+                "type": "DirectReply",
+                "color": "#4DDBBB",
+                "category": "Agent Flows",
+                "description": "直接向用户回复消息",
+                "baseClasses": ["DirectReply"],
+                "inputParams": [
+                    {
+                        "label": "消息",
+                        "name": "directReplyMessage",
+                        "type": "string",
+                        "rows": 4,
+                        "acceptVariable": true,
+                        "id": "directReplyAgentflow_3-input-directReplyMessage-string"
+                    }
+                ],
+                "inputAnchors": [],
+                "outputs": {},
+                "outputAnchors": [],
+                "inputs": {
+                    "directReplyMessage": "<p><strong>未能自动归类，移交值班统一处置：</strong></p><blockquote><p><span class=\"variable\" data-type=\"mention\" data-id=\"llmAgentflow_0\" data-label=\"llmAgentflow_0\">{{ llmAgentflow_0 }}</span></p></blockquote>"
+                },
+                "selected": false
+            },
+            "type": "agentFlow",
+            "width": 100,
+            "height": 60,
+            "positionAbsolute": {
+                "x": 800,
+                "y": 180
+            },
+            "selected": false,
+            "dragging": false
+        }
+    ],
+    "edges": [
+        {
+            "source": "startAgentflow_0",
+            "sourceHandle": "startAgentflow_0-output-startAgentflow",
+            "target": "llmAgentflow_0",
+            "targetHandle": "llmAgentflow_0",
+            "data": {
+                "sourceColor": "#4DD0E1",
+                "targetColor": "#4DD0E1",
+                "isHumanInput": false
+            },
+            "type": "agentFlow",
+            "id": "startAgentflow_0-startAgentflow_0-output-startAgentflow-llmAgentflow_0-llmAgentflow_0"
+        },
+        {
+            "source": "llmAgentflow_0",
+            "sourceHandle": "llmAgentflow_0-output-llmAgentflow",
+            "target": "conditionAgentAgentflow_0",
+            "targetHandle": "conditionAgentAgentflow_0",
+            "data": {
+                "sourceColor": "#4DD0E1",
+                "targetColor": "#4DD0E1",
+                "isHumanInput": false
+            },
+            "type": "agentFlow",
+            "id": "llmAgentflow_0-llmAgentflow_0-output-llmAgentflow-conditionAgentAgentflow_0-conditionAgentAgentflow_0"
+        },
+        {
+            "source": "conditionAgentAgentflow_0",
+            "sourceHandle": "conditionAgentAgentflow_0-output-0",
+            "target": "directReplyAgentflow_0",
+            "targetHandle": "directReplyAgentflow_0",
+            "data": {
+                "sourceColor": "#4DD0E1",
+                "targetColor": "#4DD0E1",
+                "edgeLabel": "0",
+                "isHumanInput": false
+            },
+            "type": "agentFlow",
+            "id": "conditionAgentAgentflow_0-conditionAgentAgentflow_0-output-0-directReplyAgentflow_0-directReplyAgentflow_0"
+        },
+        {
+            "source": "conditionAgentAgentflow_0",
+            "sourceHandle": "conditionAgentAgentflow_0-output-1",
+            "target": "directReplyAgentflow_1",
+            "targetHandle": "directReplyAgentflow_1",
+            "data": {
+                "sourceColor": "#4DD0E1",
+                "targetColor": "#4DD0E1",
+                "edgeLabel": "1",
+                "isHumanInput": false
+            },
+            "type": "agentFlow",
+            "id": "conditionAgentAgentflow_0-conditionAgentAgentflow_0-output-1-directReplyAgentflow_1-directReplyAgentflow_1"
+        },
+        {
+            "source": "conditionAgentAgentflow_0",
+            "sourceHandle": "conditionAgentAgentflow_0-output-2",
+            "target": "directReplyAgentflow_2",
+            "targetHandle": "directReplyAgentflow_2",
+            "data": {
+                "sourceColor": "#4DD0E1",
+                "targetColor": "#4DD0E1",
+                "edgeLabel": "2",
+                "isHumanInput": false
+            },
+            "type": "agentFlow",
+            "id": "conditionAgentAgentflow_0-conditionAgentAgentflow_0-output-2-directReplyAgentflow_2-directReplyAgentflow_2"
+        },
+        {
+            "source": "conditionAgentAgentflow_0",
+            "sourceHandle": "conditionAgentAgentflow_0-output-3",
+            "target": "directReplyAgentflow_3",
+            "targetHandle": "directReplyAgentflow_3",
+            "data": {
+                "sourceColor": "#4DD0E1",
+                "targetColor": "#4DD0E1",
+                "edgeLabel": "3",
+                "isHumanInput": false
+            },
+            "type": "agentFlow",
+            "id": "conditionAgentAgentflow_0-conditionAgentAgentflow_0-output-3-directReplyAgentflow_3-directReplyAgentflow_3"
+        }
+    ]
+}

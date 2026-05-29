@@ -4,7 +4,7 @@
 # Run image
 # docker run -d -p 3000:3000 flowise
 
-FROM node:20-alpine3.18
+FROM node:22-alpine
 
 # Use Alibaba Cloud Alpine mirror
 RUN sed -i 's|dl-cdn.alpinelinux.org|mirrors.aliyun.com|g' /etc/apk/repositories
@@ -14,6 +14,7 @@ RUN apk update && \
     apk add --no-cache \
         libc6-compat \
         python3 \
+        py3-setuptools \
         make \
         g++ \
         build-base \
@@ -23,7 +24,7 @@ RUN apk update && \
         curl \
         git && \
     npm config set registry https://registry.npmmirror.com && \
-    npm install -g pnpm
+    npm install -g pnpm@10
 
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser

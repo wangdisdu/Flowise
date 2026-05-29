@@ -208,7 +208,7 @@ const AgentFlowNode = ({ data }) => {
                     {data.name !== 'startAgentflow' && (
                         <IconButton
                             size={'small'}
-                            title='Duplicate'
+                            title='复制'
                             onClick={() => {
                                 duplicateNode(data.id)
                             }}
@@ -224,7 +224,7 @@ const AgentFlowNode = ({ data }) => {
                     )}
                     <IconButton
                         size={'small'}
-                        title='Delete'
+                        title='删除'
                         onClick={() => {
                             deleteNode(data.id)
                         }}
@@ -239,7 +239,7 @@ const AgentFlowNode = ({ data }) => {
                     </IconButton>
                     <IconButton
                         size={'small'}
-                        title='Info'
+                        title='详情'
                         onClick={() => {
                             setInfoDialogProps({ data })
                             setShowInfoDialog(true)
